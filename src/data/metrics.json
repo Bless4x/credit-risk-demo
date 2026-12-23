@@ -1,0 +1,177 @@
+{
+ "source": "reports/metrics.json",
+ "test": {
+  "auc": 0.8124813556440933,
+  "gini": 0.6249627112881866,
+  "ks": 0.4730389202888909,
+  "pr_auc": 0.6529205497072742,
+  "brier": 0.12091095948622607,
+  "rows": 6482,
+  "default_rate": 0.2186053687133601,
+  "at_score": 524.0
+ },
+ "train_auc": 0.8181836022696615,
+ "baseline_test_auc": 0.8091504164980169,
+ "psi_train_vs_test": 0.0018959249646293796,
+ "cutoff": 537.0,
+ "cutoff_rule": "maximise profit with +1.0 per repaid loan and -5.0 per default (illustrative)",
+ "cutoff_chosen_on": "validation set",
+ "cutoff_test": {
+  "cutoff": 537.0,
+  "approval_rate": 0.5556926874421475,
+  "approved": 3602.0,
+  "bad_rate_approved": 0.0846751804553026,
+  "bads_rejected_pct": 0.784756527875794,
+  "goods_rejected_pct": 0.3490621915103652,
+  "profit_units": 1772.0
+ },
+ "data": {
+  "raw_rows": 32581,
+  "clean_rows": 32409,
+  "splits": [
+   {
+    "split": "train",
+    "rows": 19445,
+    "defaults": 4253,
+    "default_rate": 0.21871946515813834
+   },
+   {
+    "split": "validation",
+    "rows": 6482,
+    "defaults": 1418,
+    "default_rate": 0.218759642085776
+   },
+   {
+    "split": "test",
+    "rows": 6482,
+    "defaults": 1417,
+    "default_rate": 0.2186053687133601
+   }
+  ]
+ },
+ "examples": [
+  {
+   "inputs": {
+    "loan_percent_income": 0.22,
+    "person_income": 45000,
+    "person_home_ownership": "RENT",
+    "cb_person_default_on_file": "Y",
+    "loan_intent": "MEDICAL",
+    "loan_amnt": 10000,
+    "person_emp_length": null
+   },
+   "actual_outcome": 0,
+   "score": 477,
+   "probability_of_default": 0.5927476237461642,
+   "decision": "DECLINE",
+   "reasons": [
+    {
+     "feature": "person_home_ownership",
+     "description": "Home ownership status",
+     "applicant_bin": "RENT + OTHER",
+     "points": 62,
+     "max_points": 106,
+     "points_lost": 44
+    },
+    {
+     "feature": "cb_person_default_on_file",
+     "description": "Previous default on credit bureau file",
+     "applicant_bin": "Y",
+     "points": 50,
+     "max_points": 82,
+     "points_lost": 32
+    },
+    {
+     "feature": "loan_intent",
+     "description": "Purpose of the loan",
+     "applicant_bin": "MEDICAL",
+     "points": 66,
+     "max_points": 90,
+     "points_lost": 24
+    }
+   ]
+  },
+  {
+   "inputs": {
+    "loan_percent_income": 0.2,
+    "person_income": 50000,
+    "person_home_ownership": "MORTGAGE",
+    "cb_person_default_on_file": "Y",
+    "loan_intent": "EDUCATION",
+    "loan_amnt": 10000,
+    "person_emp_length": 10.0
+   },
+   "actual_outcome": 0,
+   "score": 542,
+   "probability_of_default": 0.12949612855571513,
+   "decision": "APPROVE",
+   "reasons": [
+    {
+     "feature": "cb_person_default_on_file",
+     "description": "Previous default on credit bureau file",
+     "applicant_bin": "Y",
+     "points": 50,
+     "max_points": 82,
+     "points_lost": 32
+    },
+    {
+     "feature": "person_income",
+     "description": "Annual income",
+     "applicant_bin": "(48996, 55000]",
+     "points": 77,
+     "max_points": 97,
+     "points_lost": 20
+    },
+    {
+     "feature": "loan_percent_income",
+     "description": "Loan amount as a share of income",
+     "applicant_bin": "(0.15, 0.21]",
+     "points": 81,
+     "max_points": 97,
+     "points_lost": 16
+    }
+   ]
+  },
+  {
+   "inputs": {
+    "loan_percent_income": 0.12,
+    "person_income": 74360,
+    "person_home_ownership": "OWN",
+    "cb_person_default_on_file": "N",
+    "loan_intent": "MEDICAL",
+    "loan_amnt": 8725,
+    "person_emp_length": 7.0
+   },
+   "actual_outcome": 0,
+   "score": 587,
+   "probability_of_default": 0.031297696410725176,
+   "decision": "APPROVE",
+   "reasons": [
+    {
+     "feature": "loan_intent",
+     "description": "Purpose of the loan",
+     "applicant_bin": "MEDICAL",
+     "points": 66,
+     "max_points": 90,
+     "points_lost": 24
+    },
+    {
+     "feature": "person_income",
+     "description": "Annual income",
+     "applicant_bin": "(73000, 85636.8]",
+     "points": 88,
+     "max_points": 97,
+     "points_lost": 9
+    },
+    {
+     "feature": "loan_percent_income",
+     "description": "Loan amount as a share of income",
+     "applicant_bin": "(0.08, 0.12]",
+     "points": 90,
+     "max_points": 97,
+     "points_lost": 7
+    }
+   ]
+  }
+ ]
+}

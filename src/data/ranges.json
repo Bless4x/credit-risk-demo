@@ -1,0 +1,48 @@
+{
+ "person_income": {
+  "min": 4000.0,
+  "max": 2039784.0,
+  "p01": 14400.0,
+  "p99": 225000.0
+ },
+ "loan_amnt": {
+  "min": 500.0,
+  "max": 35000.0
+ },
+ "person_emp_length": {
+  "min": 0.0,
+  "max": 41.0,
+  "missing_share": 0.027368940726341447
+ },
+ "loan_percent_income": {
+  "min": 0.0,
+  "max": 0.83
+ },
+ "person_home_ownership": [
+  "MORTGAGE",
+  "OTHER",
+  "OWN",
+  "RENT"
+ ],
+ "loan_intent": [
+  "DEBTCONSOLIDATION",
+  "EDUCATION",
+  "HOMEIMPROVEMENT",
+  "MEDICAL",
+  "PERSONAL",
+  "VENTURE"
+ ],
+ "cb_person_default_on_file": [
+  "N",
+  "Y"
+ ],
+ "descriptions": {
+  "loan_percent_income": "Loan amount as a share of income",
+  "person_income": "Annual income",
+  "person_home_ownership": "Home ownership status",
+  "cb_person_default_on_file": "Previous default on credit bureau file",
+  "loan_intent": "Purpose of the loan",
+  "loan_amnt": "Loan amount requested",
+  "person_emp_length": "Years in current employment"
+ }
+}
